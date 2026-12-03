@@ -182,7 +182,8 @@ log "DONE" "$linked linked, $skipped unchanged, $backed_up backed up"
 # --- Windows: PowerToys and keyboard registry settings ---
 
 # True when every value in a .reg file already matches the registry. Handles the
-# hex: and dword: lines windows/*.reg uses; anything else counts as a mismatch.
+# hex:, dword: and plain "string" lines windows/*.reg uses; anything else (escaped
+# strings, multi-line hex) counts as a mismatch, so it gets imported.
 reg_file_matches() {
   local key="" line name data want have
   while IFS= read -r line; do
@@ -196,9 +197,13 @@ reg_file_matches() {
         case "$data" in
           hex:*)   want="$(printf '%s' "${data#hex:}" | tr -d ',' | tr 'a-f' 'A-F')" ;;
           dword:*) want="0x$(printf '%x' "$((16#${data#dword:}))")" ;;
+          \"*\\*)  return 1 ;;
+          \"*\")   want="${data#\"}"; want="${want%\"}" ;;
           *)       return 1 ;;
         esac
-        have="$(MSYS_NO_PATHCONV=1 reg query "$key" /v "$name" 2>/dev/null | awk '/REG_/ {print $NF}')" || true
+        # reg query prints "    <name>    REG_<type>    <data>"; keep everything after the type.
+        have="$(MSYS_NO_PATHCONV=1 reg query "$key" /v "$name" 2>/dev/null \
+          | awk '/ REG_[A-Z_]+/ { sub(/.* REG_[A-Z_]+ +/, ""); sub(/\r$/, ""); print }')" || true
         [ "$have" = "$want" ] || return 1
         ;;
       *) return 1 ;;
@@ -238,7 +243,7 @@ if $windows; then
       'Start-Process reg.exe -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList "import", ("`"" + $env:REG_FILE + "`"")' \
       || true
     if reg_file_matches "$reg_file"; then
-      log "DONE" "$name applied. Restart Windows for keyboard driver changes to take effect."
+      log "DONE" "$name applied. Restart Windows for the keyboard changes to take effect."
     else
       err "FAIL" "$name wasn't applied (UAC prompt declined?)"
       ((errors++)) || true

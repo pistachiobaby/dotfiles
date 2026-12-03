@@ -13,3 +13,9 @@ Windows Registry Editor Version 5.00
 ; This also removes Lock from Start and Ctrl+Alt+Del.
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\System]
 "DisableLockWorkstation"=dword:00000001
+
+; Key repeat: shortest delay before a held key repeats (0 = ~250 ms, 3 = ~1 s) and
+; fastest repeat rate (31 = ~30 per second). Read at sign-in when imported this way.
+[HKEY_CURRENT_USER\Control Panel\Keyboard]
+"KeyboardDelay"="0"
+"KeyboardSpeed"="31"
