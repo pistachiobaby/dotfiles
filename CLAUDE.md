@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-Personal dotfiles for macOS. Configs are stored in `config/` and symlinked to their home directory locations by `install.sh`.
+Personal dotfiles for macOS, with Linux support and a Windows subset. Configs are stored in `config/` and symlinked to their home directory locations by `install.sh`. On Windows (Git Bash) only `config/claude/` and `config/powertoys/` are linked, and each `windows/*.reg` is imported as admin when the registry differs.
 
 ## Installation
 
@@ -41,6 +41,8 @@ Two hooks in `config/claude/hooks/` integrate Claude sessions with the terminal:
 ### Keyboard Remapping
 
 Karabiner maps Caps Lock to Ctrl and Right Cmd+hjkl to arrow keys. Vim config maps `fd` to Escape and uses Space as leader.
+
+On Windows, PowerToys Keyboard Manager (`config/powertoys/Keyboard Manager/default.json`) maps a Mac keyboard's Cmd (the Windows key) shortcuts to Ctrl and Option+arrows to word jumps. `windows/keyboard.reg` maps Caps Lock to Ctrl in the keyboard driver and frees Win+L. Don't remap Cmd in the driver: Synergy forwards keys to a Mac and needs Cmd to stay the Windows key.
 
 ### Package Management
 

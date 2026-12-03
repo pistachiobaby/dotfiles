@@ -1,0 +1,15 @@
+Windows Registry Editor Version 5.00
+
+; Keyboard settings that sit underneath the PowerToys remaps in config/powertoys.
+; install.sh imports this as admin when the values differ.
+
+; Caps Lock -> Left Ctrl in the keyboard driver, so Caps Lock never toggles,
+; even in admin windows or when PowerToys isn't running. Read at boot: restart after changing.
+; Layout: 8-byte header, entry count incl. terminator (2), [new 0x001D][old 0x003A], terminator.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
+"Scancode Map"=hex:00,00,00,00,00,00,00,00,02,00,00,00,1d,00,3a,00,00,00,00,00
+
+; Stop Win+L from locking the PC, so PowerToys can map Cmd+L (Win+L) to Ctrl+L.
+; This also removes Lock from Start and Ctrl+Alt+Del.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\System]
+"DisableLockWorkstation"=dword:00000001

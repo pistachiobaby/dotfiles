@@ -20,7 +20,15 @@ Existing files are backed up before being replaced. Running it again is safe —
 
 ### Windows
 
-Only the Claude Code config is set up on Windows so far. Run the same two commands from Git Bash, with Developer Mode on (or an admin shell) so it can create symlinks. `install.sh` links `config/claude/` into `~/.claude/` and skips Oh My Zsh, packages and the shell change.
+Run the same two commands from Git Bash, with Developer Mode on (or an admin shell) so it can create symlinks. On Windows `install.sh`:
+
+1. Links `config/claude/` into `~/.claude/` and `config/powertoys/` into `%LOCALAPPDATA%\Microsoft\PowerToys\`. It stops PowerToys while it swaps the files in and starts it again afterwards.
+2. Installs PowerToys with winget if it's missing.
+3. Imports `windows/keyboard.reg` as admin (one UAC prompt) when its values differ from the registry. Restart Windows after the first import.
+
+It skips Oh My Zsh, packages and the shell change.
+
+Two PowerToys files stay out of the repo: PowerToys Run's settings, because it writes the current time into them on every start, and Mouse Without Borders', because they hold its pairing key. Modules that watch their settings file, such as PowerToys Run, don't see changes made through a file symlink, so a module setting changed in PowerToys Settings may only apply after PowerToys restarts. Keyboard Manager reloads by message and isn't affected.
 
 The statusline needs `jq`, and its PR link needs `gh`: `winget install jqlang.jq GitHub.cli`.
 
@@ -34,6 +42,7 @@ config/
 ├── ghostty/      Terminal (Dracula+, BlexMono Nerd Font)
 ├── git/          User config, global gitignore
 ├── karabiner/    Caps Lock → Ctrl, Right Cmd+hjkl → arrows
+├── powertoys/    Windows: Mac-style Cmd shortcuts, hjkl arrows, module settings
 ├── ssh/          SSH client config
 ├── vim/          fd → Esc, Space leader, visual line movement
 ├── zellij/       Multiplexer config and layouts
@@ -61,6 +70,8 @@ Plus custom skills (git workflow, PR overviews, Slack writeups) and global rules
 ### Keyboard
 
 Karabiner remaps Caps Lock to Ctrl and Right Cmd+hjkl to arrow keys. Vim maps `fd` to Escape.
+
+On Windows with a Mac keyboard, Cmd arrives as the Windows key and Option as Alt. PowerToys Keyboard Manager turns Cmd shortcuts into their Ctrl versions (Cmd+C → Ctrl+C, Cmd+Tab → Alt+Tab, Cmd+←/→ → Home/End), makes Option+←/→ jump words, and maps Right Cmd or Right Option+hjkl to arrows. Two settings sit underneath it in `windows/keyboard.reg`: Caps Lock → Ctrl in the keyboard driver, so it works everywhere, and Win+L freed from locking so Cmd+L can be Ctrl+L. Cmd stays the Windows key in the driver on purpose: Synergy forwards it to the Mac as Cmd.
 
 ## Adding a new config
 
