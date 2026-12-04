@@ -3,11 +3,15 @@ Windows Registry Editor Version 5.00
 ; Keyboard settings that sit underneath the PowerToys remaps in config/powertoys.
 ; install.sh imports this as admin when the values differ.
 
-; Caps Lock -> Left Ctrl in the keyboard driver, so Caps Lock never toggles,
-; even in admin windows or when PowerToys isn't running. Read at boot: restart after changing.
-; Layout: 8-byte header, entry count incl. terminator (2), [new 0x001D][old 0x003A], terminator.
+; Remaps in the keyboard driver, so they work everywhere, even in admin windows and
+; games, or when PowerToys isn't running. Read at boot: restart after changing.
+;   Caps Lock -> Left Ctrl, so Caps Lock never toggles.
+;   F13 -> Print Screen. An Apple keyboard has no Print Screen key; F13 sits where it
+;   would be on a PC keyboard, and games' own screenshot keys want a plain Print Screen.
+; Layout: 8-byte header, entry count incl. terminator (3),
+;   [new 0x001D][old 0x003A] (Caps Lock), [new 0xE037][old 0x0064] (F13), terminator.
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
-"Scancode Map"=hex:00,00,00,00,00,00,00,00,02,00,00,00,1d,00,3a,00,00,00,00,00
+"Scancode Map"=hex:00,00,00,00,00,00,00,00,03,00,00,00,1d,00,3a,00,37,e0,64,00,00,00,00,00
 
 ; Stop Win+L from locking the PC, so PowerToys can map Cmd+L (Win+L) to Ctrl+L.
 ; This also removes Lock from Start and Ctrl+Alt+Del.

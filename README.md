@@ -71,7 +71,7 @@ Plus custom skills (git workflow, PR overviews, Slack writeups) and global rules
 
 Karabiner remaps Caps Lock to Ctrl and Right Cmd+hjkl to arrow keys. Vim maps `fd` to Escape.
 
-On Windows with a Mac keyboard, Cmd arrives as the Windows key and Option as Alt. PowerToys Keyboard Manager turns Cmd shortcuts into their Ctrl versions (Cmd+C → Ctrl+C, Cmd+Tab → Alt+Tab, Cmd+←/→ → Home/End), makes Option+←/→ jump words, and maps Right Cmd or Right Option+hjkl to arrows. `windows/keyboard.reg` holds the settings underneath it: Caps Lock → Ctrl in the keyboard driver, so it works everywhere; Win+L freed from locking so Cmd+L can be Ctrl+L; and the shortest key repeat delay (~250 ms) at the fastest repeat rate. Cmd stays the Windows key in the driver on purpose: Synergy forwards it to the Mac as Cmd.
+On Windows with a Mac keyboard, Cmd arrives as the Windows key and Option as Alt. PowerToys Keyboard Manager turns Cmd shortcuts into their Ctrl versions (Cmd+C → Ctrl+C, Cmd+Tab → Alt+Tab, Cmd+←/→ → Home/End), makes Option+←/→ jump words, and maps Right Cmd or Right Option+hjkl to arrows. PowerToys is set to run as administrator, because Windows hides keys typed into admin windows (MapleStory, for one) from programs that aren't. `windows/keyboard.reg` holds the settings underneath it: Caps Lock → Ctrl and F13 → Print Screen in the keyboard driver, so they work everywhere; Win+L freed from locking so Cmd+L can be Ctrl+L; and the shortest key repeat delay (~250 ms) at the fastest repeat rate. Cmd stays the Windows key in the driver on purpose: Synergy forwards it to the Mac as Cmd.
 
 ## Adding a new config
 
