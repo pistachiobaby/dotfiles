@@ -1,0 +1,17 @@
+[Unit]
+Description=Easel canvas server (quill-hq/easel) on the LAN, port 3000
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/nhricher/dev/easel
+Environment=PATH=/home/nhricher/.local/share/mise/installs/node/22/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOST=0.0.0.0
+Environment=PORT=3000
+Environment=DATA_DIR=/home/nhricher/dev/easel/.easel-data
+ExecStartPre=/home/nhricher/.local/share/mise/installs/node/22/bin/npm run build
+ExecStart=/home/nhricher/.local/share/mise/installs/node/22/bin/node --no-warnings packages/server/src/bin.js
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
