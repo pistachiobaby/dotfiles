@@ -6,6 +6,20 @@
     "commit": ""
   },
   "model": "opus",
+  "permissions": {
+    "allow": [
+      "mcp__fob__fob_overview",
+      "Bash(fob context:*)",
+      "Bash(fob doctor)",
+      "Bash(fob primitives:*)",
+      "Bash(fob flow list:*)",
+      "Bash(fob flow status:*)",
+      "Bash(fob trace:*)",
+      "Bash(fob sdk guide:*)",
+      "Bash(fob mcp list:*)",
+      "Bash(fob --help)"
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
